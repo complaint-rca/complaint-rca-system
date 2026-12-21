@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: rca_demo
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD:-demo_local_only}
+    volumes:
+      - demo-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo -d rca_demo"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://demo:${DEMO_DB_PASSWORD:-demo_local_only}@db:5432/rca_demo
+      DEMO_MODE: "true"
+      APP_ORIGIN: http://localhost:${WEB_PORT:-3000}
+    ports:
+      - "127.0.0.1:${API_PORT:-4000}:4000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 4s
+      timeout: 4s
+      retries: 30
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_ORIGIN: http://localhost:${API_PORT:-4000}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/auth/login').then(r=>process.exit(r.ok?0:1))"]
+      interval: 4s
+      timeout: 4s
+      retries: 30
+
+volumes:
+  demo-data:

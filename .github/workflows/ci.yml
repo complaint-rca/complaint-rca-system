@@ -1,0 +1,56 @@
+name: Complaint RCA
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      - name: Backend checks
+        working-directory: backend
+        run: |
+          npm ci
+          npx eslint src test
+          npm test -- --runInBand
+          npm run build
+      - name: Frontend checks
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm run format:check
+          npx playwright install --with-deps chromium
+      - name: Build images and deploy to the runner
+        run: |
+          docker compose config --quiet
+          docker compose up --build -d --wait --wait-timeout 150
+          docker compose ps
+          curl -fsS http://localhost:4000/health
+          curl -fsS http://localhost:3000/auth/login -o /dev/null
+      - name: API and concurrency
+        run: npm --prefix backend run test:e2e
+      - name: Two browser sessions
+        run: npm --prefix frontend run test:e2e
+      - name: Check persistence after container replacement
+        run: |
+          before=$(docker compose exec -T db psql -U demo -d rca_demo -Atc 'select count(*) from complaints')
+          test "$before" -gt 21
+          docker compose down
+          docker compose up -d --wait --wait-timeout 150
+          after=$(docker compose exec -T db psql -U demo -d rca_demo -Atc 'select count(*) from complaints')
+          test "$before" = "$after"
+          curl -fsS http://localhost:4000/health
+      - if: failure()
+        run: docker compose logs --tail=100
+      - if: always()
+        run: docker compose down

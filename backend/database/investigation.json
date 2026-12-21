@@ -1,0 +1,25 @@
+{
+  "hypotheses": [
+    {"group":"A","statement":"รถอาจออกได้แม้สแกนขึ้นรถไม่ครบ","daysAgo":12,"time":"08:00"},
+    {"group":"B","statement":"ระบบอาจปิดยอดค้างแม้ยังจัดสินค้าไม่ครบ","daysAgo":4,"time":"16:00"}
+  ],
+  "evidence": [
+    {"group":"A","daysAgo":10,"time":"12:00"},
+    {"group":"B","daysAgo":3,"time":"09:00"}
+  ],
+  "revision": {
+    "group":"A",
+    "daysAgo":9,
+    "time":"10:00",
+    "cause":"ระบบปล่อยรถอนุญาตให้ปิดเที่ยวที่สแกนไม่ครบโดยไม่ต้องอนุมัติ",
+    "stage":"โหลดสินค้า",
+    "rationale":"ใบหยิบ 10 กล่อง ขึ้นรถ 8 กล่องและปิดงานได้ อีก 2 กล่องพบที่จุดพัก"
+  },
+  "action": {
+    "measure":"ตรวจยอดสแกนก่อนปล่อยรถและให้หัวหน้าอนุมัติข้อยกเว้น",
+    "dueDaysAgo":-1,
+    "implementedDaysAgo":6,
+    "implementedTime":"00:00",
+    "status":"IMPLEMENTED"
+  }
+}

@@ -1,0 +1,252 @@
+.field {
+    position: relative;
+    display: inline-grid;
+    min-width: 0;
+    max-width: 100%;
+    vertical-align: middle;
+}
+.field.range button.trigger {
+    min-width: 248px;
+}
+.field button.trigger {
+    width: 100%;
+    min-height: 40px;
+    min-width: 132px;
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 8px 12px;
+    border: 1px solid #d7e0ee;
+    background: white;
+    color: var(--ink);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.trigger svg {
+    color: var(--main);
+    flex: none;
+}
+.trigger span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.field .trigger[data-empty] {
+    color: var(--muted);
+    font-weight: 400;
+}
+.field .trigger:hover:not(:disabled),
+.field .trigger[aria-expanded='true'] {
+    border-color: #86afff;
+    background: #f8fbff;
+}
+.field .trigger[aria-expanded='true'] {
+    box-shadow: 0 0 0 3px var(--soft);
+}
+.field .trigger[aria-invalid='true'] {
+    border-color: #c93746;
+}
+.field input.formValue {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    padding: 0;
+    margin: 0;
+    inset: 0 auto auto 0;
+    width: 1px;
+    min-width: 0;
+    min-height: 0;
+    height: 1px;
+    border: none;
+}
+.error {
+    font-size: 12px;
+    color: #b42335;
+}
+.position {
+    z-index: 140;
+    isolation: isolate;
+}
+.panel {
+    width: min(324px, calc(100vw - 16px));
+    max-height: min(calc(100dvh - 16px), var(--available-height, 100dvh));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--ink);
+    box-shadow:
+        0 14px 44px #132d591c,
+        0 3px 9px #132d590d;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    outline: none;
+}
+.panel :global(.rdp-root) {
+    position: relative;
+}
+.panel :global(.rdp-month_caption) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 34px;
+    margin-bottom: 9px;
+    font-size: 16px;
+    font-weight: 600;
+}
+.panel :global(.rdp-nav) {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+.panel button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: 9px;
+    color: inherit;
+    min-height: 32px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.panel :global(.rdp-nav) button {
+    pointer-events: auto;
+    width: 34px;
+    height: 34px;
+    background: var(--bg);
+    color: var(--muted);
+}
+.panel :global(.rdp-nav) svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+}
+.panel button[aria-disabled='true'] {
+    opacity: 0.28;
+    cursor: default;
+}
+.panel table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.panel th,
+.panel td {
+    text-align: center;
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+.panel th {
+    color: var(--muted);
+    height: 30px;
+    font-size: 12px;
+    font-weight: 500;
+}
+.panel td {
+    height: 39px;
+    font-variant-numeric: tabular-nums;
+}
+.panel :global(.rdp-day_button) {
+    width: min(36px, 100%);
+    height: 36px;
+}
+.panel :global(.rdp-outside) {
+    color: #96a4b9;
+}
+.panel :global(.rdp-today) button {
+    color: var(--main);
+    background: var(--soft);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px #bad3ff;
+}
+.panel button:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--soft);
+    color: var(--main);
+}
+.panel :global(.rdp-selected) button,
+.panel :global(.rdp-selected) button:hover:not(:disabled):not([aria-disabled='true']),
+.panel .apply {
+    color: white;
+    background: var(--main);
+    box-shadow: 0 3px 8px #1564fb30;
+    font-weight: 600;
+}
+.panel :global(.rdp-range_middle) button,
+.panel :global(.rdp-range_middle) button:hover:not(:disabled):not([aria-disabled='true']) {
+    color: var(--main);
+    background: var(--soft);
+    box-shadow: none;
+    border-radius: 0;
+    font-weight: 500;
+}
+.panel button:focus-visible {
+    outline: 2px solid #70a4ff;
+    outline-offset: 1px;
+}
+.panel button:disabled {
+    opacity: 0.32;
+}
+.footer,
+.time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    margin-top: 10px;
+    padding-top: 11px;
+}
+.footer button {
+    padding: 5px 12px;
+    color: var(--main);
+    font-size: 13px;
+    font-weight: 600;
+}
+.footer .clear {
+    color: var(--muted);
+    margin-left: auto;
+}
+.footer .apply {
+    margin-left: auto;
+    padding-inline: 20px;
+}
+.footer .apply:hover:not(:disabled):not([aria-disabled='true']) {
+    background: #064aca;
+    color: white;
+}
+.time {
+    font-size: 13px;
+    color: var(--muted);
+}
+.time select {
+    width: 65px;
+    min-width: 0;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    padding: 5px 8px;
+    height: 36px;
+    min-height: 0;
+    color: var(--ink);
+    background: var(--bg);
+    font-variant-numeric: tabular-nums;
+}
+.time select:first-of-type {
+    margin-left: auto;
+}
+@media (max-width: 540px) {
+    .field button.trigger,
+    .field.range button.trigger {
+        min-width: 0;
+        padding: 8px;
+        gap: 6px;
+    }
+    .panel td {
+        height: 38px;
+    }
+}

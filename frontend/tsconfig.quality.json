@@ -1,0 +1,6 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": { "noUnusedLocals": true, "noUnusedParameters": true, "incremental": false },
+    "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "**/*.mts"],
+    "exclude": ["node_modules", ".next"]
+}
