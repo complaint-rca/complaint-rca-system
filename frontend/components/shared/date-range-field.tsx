@@ -53,6 +53,7 @@ export function DateRangeField({ label, from, to, onChange }: DateRangeFieldProp
             setChoosing(false);
             setMonth(calendarDay(from || today));
         }
+
         setOpen(next);
     }
     function commit(nextFrom: string, nextTo: string) {
@@ -67,8 +68,10 @@ export function DateRangeField({ label, from, to, onChange }: DateRangeFieldProp
             setDraftFrom(key);
             setDraftTo('');
             setChoosing(true);
+
             return;
         }
+
         const [start, end] = ordered(draftFrom, key);
         setDraftFrom(start);
         setDraftTo(end);
@@ -115,8 +118,7 @@ export function DateRangeField({ label, from, to, onChange }: DateRangeFieldProp
                                         labelPrevious: () => 'เดือนก่อนหน้า',
                                         labelNext: () => 'เดือนถัดไป',
                                         labelNav: () => 'เปลี่ยนเดือน',
-                                        labelDayButton: (date, flags) =>
-                                            fullDate.format(date) + (flags.today ? ' วันนี้' : '') + (flags.selected ? ' เลือกแล้ว' : ''),
+                                        labelDayButton: (date, flags) => fullDate.format(date) + (flags.today ? ' วันนี้' : '') + (flags.selected ? ' เลือกแล้ว' : ''),
                                     }}
                                 />
                                 <div className={styles.footer}>

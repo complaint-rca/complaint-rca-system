@@ -127,11 +127,7 @@ export function Investigation() {
                 <div className="stack">
                     <details className={'panel issue-section' + (step === 1 ? ' now' : '')} open>
                         <summary>
-                            <Link
-                                className="acc-title"
-                                href="/complaints"
-                                onClick={(e) => e.stopPropagation()}
-                            >
+                            <Link className="acc-title" href="/complaints" onClick={(e) => e.stopPropagation()}>
                                 <span className="step-no">1</span>
                                 <MessageSquare size={16} />
                                 <h2>ข้อร้องเรียน</h2>
@@ -373,8 +369,10 @@ export function InvestigationForm({ mode, group, close, hypothesis }: { mode: Mo
                     const hypothesis = Number(f.hypothesis);
                     if (mode === 'confirm' && !new FormData(e.currentTarget).getAll('citations').length) {
                         setMissingProof(true);
+
                         return;
                     }
+
                     setMissingProof(false);
                     let data: Command;
                     switch (mode) {

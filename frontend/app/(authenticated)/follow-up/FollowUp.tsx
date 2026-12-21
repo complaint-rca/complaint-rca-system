@@ -39,13 +39,17 @@ function reportDay(date: string) {
 }
 function changeText(prev: number, current: number) {
     if (!prev && !current) return '—';
+
     const diff = current - prev;
     if (!diff) return 'เท่าเดิม';
+
     return (diff > 0 ? '+' : '') + diff + ' เรื่อง';
 }
 function changeTone(prev: number, current: number) {
     if (current > prev) return 'up';
+
     if (current < prev) return 'down';
+
     return '';
 }
 function groupLabel(id: string, name: string) {
@@ -66,6 +70,7 @@ export function FollowUp({ groupId, stage, actionId, view }: { groupId?: string;
         setFrom(nextFrom);
         setTo(nextTo);
     }
+
     const ordered = [...groups].sort((a, b) => {
         const rank = (id: string) => (/^[A-Z]$/.test(id) ? id : 'Z' + id);
         return rank(a.id).localeCompare(rank(b.id), 'th');
@@ -212,24 +217,24 @@ export function FollowUp({ groupId, stage, actionId, view }: { groupId?: string;
                         </div>
                         {prevTotal || currentTotal ? (
                             listed.some((g) => g.prev || g.current) ? (
-                            <div className="chart report-chart">
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <BarChart data={listed.filter((g) => g.prev || g.current)} barGap={4}>
-                                        <CartesianGrid vertical={false} stroke="#e2e8f4" />
-                                        <XAxis dataKey="label" interval={0} tick={{ fontSize: 12 }} />
-                                        <YAxis allowDecimals={false} width={30} />
-                                        <Tooltip
-                                            formatter={(value, name) => [value + ' เรื่อง', name]}
-                                            labelFormatter={(_, payload) => {
-                                                const row = payload?.[0]?.payload as { id?: string; name?: string } | undefined;
-                                                return row?.id && row?.name ? row.id + ' · ' + row.name : '';
-                                            }}
-                                        />
-                                        <Bar dataKey="prev" name="ช่วงก่อน" fill="#c5d4f0" radius={[5, 5, 0, 0]} maxBarSize={42} />
-                                        <Bar dataKey="current" name="ช่วงที่เลือก" fill="#1564fb" radius={[5, 5, 0, 0]} maxBarSize={42} />
-                                    </BarChart>
-                                </ResponsiveContainer>
-                            </div>
+                                <div className="chart report-chart">
+                                    <ResponsiveContainer width="100%" height="100%">
+                                        <BarChart data={listed.filter((g) => g.prev || g.current)} barGap={4}>
+                                            <CartesianGrid vertical={false} stroke="#e2e8f4" />
+                                            <XAxis dataKey="label" interval={0} tick={{ fontSize: 12 }} />
+                                            <YAxis allowDecimals={false} width={30} />
+                                            <Tooltip
+                                                formatter={(value, name) => [value + ' เรื่อง', name]}
+                                                labelFormatter={(_, payload) => {
+                                                    const row = payload?.[0]?.payload as { id?: string; name?: string } | undefined;
+                                                    return row?.id && row?.name ? row.id + ' · ' + row.name : '';
+                                                }}
+                                            />
+                                            <Bar dataKey="prev" name="ช่วงก่อน" fill="#c5d4f0" radius={[5, 5, 0, 0]} maxBarSize={42} />
+                                            <Bar dataKey="current" name="ช่วงที่เลือก" fill="#1564fb" radius={[5, 5, 0, 0]} maxBarSize={42} />
+                                        </BarChart>
+                                    </ResponsiveContainer>
+                                </div>
                             ) : (
                                 <p className="muted report-empty">ช่วงนี้มีแต่เรื่องที่ยังไม่จัดกลุ่ม</p>
                             )
@@ -290,15 +295,15 @@ export function FollowUp({ groupId, stage, actionId, view }: { groupId?: string;
                         <section className="panel pad stack">
                             <h2>ประเด็นเร่งด่วน</h2>
                             {urgent.map((g) => (
-                                    <Link key={g.id} className="report-watch" href={'/groups?id=' + g.id}>
-                                        <span>
-                                            <b>
-                                                {g.id} · {g.name}
-                                            </b>
-                                            <small>{g.blocker || 'ความสำคัญสูง'}</small>
-                                        </span>
-                                    </Link>
-                                ))}
+                                <Link key={g.id} className="report-watch" href={'/groups?id=' + g.id}>
+                                    <span>
+                                        <b>
+                                            {g.id} · {g.name}
+                                        </b>
+                                        <small>{g.blocker || 'ความสำคัญสูง'}</small>
+                                    </span>
+                                </Link>
+                            ))}
                             {!urgent.length && <p className="muted">ไม่มีกลุ่มเร่งด่วน</p>}
                         </section>
                     </div>
