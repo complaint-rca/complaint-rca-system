@@ -121,6 +121,22 @@ C-001, C-002 และ C-003 รายงานอาการคล้ายก
 
 ## ทดสอบและ CI
 
+**ผลทดสอบการติดตั้ง** GitHub Actions run #2 ของ commit `92bab01` ผ่านบน Ubuntu runner โดย job `demo` ใช้เวลา 3 นาที 5 วินาที [ผลรัน](https://github.com/complaint-rca/complaint-rca-system/actions/runs/50838300688) · [รายละเอียด job](https://github.com/complaint-rca/complaint-rca-system/actions/runs/50838300688/job/156903381203)
+
+| ขั้นตอน | ผล |
+|---|---|
+| `docker compose up --build -d --wait --wait-timeout 150` | สร้างอิมเมจและรอจน `db`, `backend` และ `frontend` พร้อมใช้งาน |
+| `docker compose ps` | แสดงสถานะบริการสำเร็จ |
+| `curl -fsS http://localhost:4000/health` | API ตอบสำเร็จ |
+
+ภาพจากขั้นตรวจข้อมูลหลังสร้าง container ใหม่ แสดงสถานะ `Healthy` ของทั้งสามบริการและผล `/health` ที่ตอบ `{"status":"ok","demo":true}`
+
+[![ผล CI หลังสร้าง container ใหม่ แสดงสถานะ Healthy ทั้งสามบริการและผล health เป็น ok](screenshots/09-github-actions-compose.png)](https://github.com/complaint-rca/complaint-rca-system/actions/runs/50838300688/job/156903381203)
+
+รอบเดียวกันผ่านการตรวจหน้าเข้าสู่ระบบ การทดสอบ API และการทำงานพร้อมกัน การทดสอบสองเซสชันเบราว์เซอร์ และการตรวจว่าจำนวนข้อร้องเรียนคงเดิมหลังสร้าง container ใหม่ ผลนี้อ้างอิงสภาพแวดล้อมของ GitHub Actions [workflow ที่ใช้ในรอบนี้](https://github.com/complaint-rca/complaint-rca-system/actions/runs/50838300688/workflow)
+
+### รันชุดทดสอบในเครื่อง
+
 ใช้ Node.js 24 และเปิด Compose ไว้สำหรับชุดทดสอบ API และเบราว์เซอร์ ให้ทดสอบบนฐานเดโมแยกจากรอบสาธิต เพราะชุด E2E เพิ่มและแก้ข้อมูล
 
 ```sh
@@ -141,4 +157,4 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-บน GitHub เปิดแท็บ [Actions](https://github.com/sujinda123/complaint-rca-system/actions) เลือก workflow **Complaint RCA** แล้วเปิด run ของ commit ที่ต้องการตรวจ ดูผลใน job **demo** ซึ่งตรวจโค้ด สร้างระบบด้วย Compose ทดสอบ API และสองเซสชัน และเปรียบเทียบจำนวนข้อร้องเรียนก่อนกับหลังสร้าง container ใหม่ [ไฟล์ workflow](.github/workflows/ci.yml)
+ผลของ commit อื่นดูได้จาก workflow **Complaint RCA** โดยเปิด run ที่ต้องการแล้วเลือก job **demo** [GitHub Actions](https://github.com/complaint-rca/complaint-rca-system/actions) · [ไฟล์ workflow](.github/workflows/ci.yml)
